@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <title>VanillaShop</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 0;
+        padding: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+      }
+      .product {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .product img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .pager {
+        margin-top: 16px;
+        display: flex;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>VanillaShop</h1>
+    <div id="catalog"></div>
+    <div class="pager">
+      <button id="prev">Anterior</button>
+      <button id="next">Próxima</button>
+    </div>
+
+    <!-- Carrega singletons (config, logger, eventBus, repos, etc.) -->
+    <script type="module" src="/src/main.js"></script>
+
+    <!-- Bootstrap da UI do catálogo -->
+    <script type="module">
+      import { productRepo } from '/src/main.js';
+      import { CatalogView } from '/src/ui/catalog-view.js';
+      import { CatalogController } from '/src/app/catalog/catalog-controller.js';
+
+      // Pequena extensão: usa grid no Template Method
+      class GridCatalogView extends CatalogView {
+        templateHeader(items) {
+          return `<header><h2>Catálogo (${items.length})</h2></header>`;
+        }
+        async render(items) {
+          // chama Template Method da base
+          await super.render(items);
+          // transforma container em grid
+          const section = this.container.querySelector('.list');
+          if (section) section.classList.add('grid');
+        }
+      }
+
+      const view = new GridCatalogView({
+        container: document.getElementById('catalog'),
+      });
+      const controller = new CatalogController({
+        repo: productRepo,
+        view,
+        defaultSort: 'titleAsc',
+        pageSize: 12,
+      });
+
+      controller.init();
+      document.getElementById('prev').onclick = () => controller.prevPage();
+      document.getElementById('next').onclick = () => controller.nextPage();
+    </script>
+  </body>
+</html>

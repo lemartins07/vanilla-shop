@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": "p-001",
+      "title": "Camisa JS",
+      "price": 59.9,
+      "currency": "BRL",
+      "category": "apparel",
+      "image": "/assets/img/camisa-js.jpg",
+      "stock": 42
+    },
+    {
+      "id": "p-002",
+      "title": "Caneca Dev",
+      "price": 39.5,
+      "currency": "BRL",
+      "category": "home",
+      "image": "/assets/img/caneca-dev.jpg",
+      "stock": 120
+    },
+    {
+      "id": "p-003",
+      "title": "Adesivo <>",
+      "price": 9.9,
+      "currency": "BRL",
+      "category": "stickers",
+      "image": "/assets/img/adesivo.jpg",
+      "stock": 500
+    }
+  ]
+}
